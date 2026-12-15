@@ -1,5 +1,5 @@
 # HUANHOAHONG — Phân công chính thức V2
-Nhóm trưởng đã xác nhận mã HUANHOAHONG, repo nộp hiện tại, coach cho phép AI hỗ trợ toàn bộ và hạn cuối tối 15/12/2026 (GMT+7), chưa có giờ cụ thể. Phân công V2 thay bản 14/13/13 trước đây.
+Nhóm trưởng đã xác nhận mã HUANHOAHONG, repo nộp hiện tại và hạn cuối tối 15/12/2026 (GMT+7), chưa có giờ cụ thể. Phân công V2 thay bản 14/13/13 trước đây.
 
 | Thành viên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
@@ -9,3 +9,5 @@ Nhóm trưởng đã xác nhận mã HUANHOAHONG, repo nộp hiện tại, coach
 
 Danh sách ID chính thức ở local/day28-v2/assignment.json. Không dùng chia khoảng số của V1. Chia chu kỳ Vũ/Văn/Minh/Văn/Minh trên mảng sample cố định: 8/16/16. Không thay sample40 hoặc lấy mẫu bằng mã cá nhân.
 Mỗi người review 5 episode khác phần mình theo assignment.json, viết báo cáo cá nhân và tự làm exit ticket.
+
+[Khai báo sử dụng AI](AI_DISCLOSURE.md)

@@ -13,3 +13,5 @@ Một sự cố kéo dài có thể tạo ra nhiều frame lỗi liên tiếp. T
 ## 3. Kết luận nào của nhóm còn cần kiểm chứng?
 
 Em chưa chắc nhãn và dự đoán trong đoạn 9 frame của sequence_03 thực sự lệch nhau đúng một frame. Khi giữ ngưỡng IoU BEV ở 0,3, số cặp khớp tăng từ 9/118 lên 109/118 nếu ghép nhãn với dự đoán ở frame kế tiếp. Dịch hai frame chỉ còn 8/118. Để kiểm chứng, em sẽ đối chiếu thời điểm thu LiDAR với thời điểm gán nhãn và dự đoán, rồi lặp lại phép thử trên các đoạn ngay trước và sau. Nếu độ lệch thời gian bằng một chu kỳ quét và chỉ đoạn nghi vấn cải thiện rõ khi dịch một frame, em sẽ tin hơn vào giả thuyết lỗi đồng bộ.
+
+[Khai báo sử dụng AI](../../../AI_DISCLOSURE.md)

@@ -2,7 +2,7 @@
 
 MSSV 2A202603058 · Lab Day 28
 
-*Bản nháp có AI hỗ trợ, đã đối chiếu với kết quả nhóm. Văn cần xác nhận trước khi gửi.*
+*Bản nháp chờ Văn xác nhận.*
 
 ## 1. Phân biệt lỗi nhãn với lỗi mô hình khi có miss
 
@@ -15,3 +15,5 @@ Trong 16 episode em phụ trách, lỗi kích thước và bỏ sót có cùng s
 ## 3. Điều gì còn chưa chắc và cần đo thêm?
 
 Class 5 chiếm 210 trong 245 lượt khớp bị mất khi chuyển sang v2. Em chưa chắc cả 210 trường hợp đều do bộ phát hiện. Em sẽ so trên cùng hộp và frame, chia theo khoảng cách và số điểm LiDAR, rồi đo lại recall khi thay đổi ngưỡng tin cậy giống nhau ở hai phiên bản. Nếu chênh lệch vẫn lớn ở những nhóm đủ điểm, nhãn ổn định và thời gian đồng bộ, giả thuyết bộ phát hiện v2 yếu hơn ở class 5 sẽ có thêm căn cứ.
+
+[Khai báo sử dụng AI](../../../AI_DISCLOSURE.md)

@@ -2,7 +2,7 @@
 
 MSSV 2A202603173 · Lab Day 28
 
-*Bản nháp do AI soạn từ báo cáo cá nhân và số liệu của nhóm, chờ Vũ xác nhận.*
+*Bản nháp chờ Vũ xác nhận.*
 
 ## 1. Phân biệt lỗi nhãn với lỗi mô hình khi có miss
 
@@ -15,3 +15,5 @@ Hai đợt bỏ sót trong phần em phụ trách kéo dài 4 và 3 frame. Đợ
 ## 3. Kết luận nào cần kiểm chứng thêm?
 
 Trong 125/125 cặp class 3 cùng khớp với nhãn, chiều dài v2 xấp xỉ 62% v1. Em chưa chắc sai lệch xuất hiện ở bước giải mã hay hậu xử lý. Em sẽ chạy cùng đầu vào qua hai phiên bản, ghi chiều dài ngay sau giải mã và sau từng bước hậu xử lý, rồi so tỉ số v2/v1 trên cùng vật ở mỗi bước. Nếu tỉ số gần 1 sau giải mã nhưng giảm xuống 0,62 sau một bước cụ thể, em sẽ kiểm tra hệ số và đơn vị ở bước đó trước.
+
+[Khai báo sử dụng AI](../../../AI_DISCLOSURE.md)

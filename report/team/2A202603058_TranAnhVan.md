@@ -7,16 +7,16 @@
 
 ## Việc đã thực hiện
 
-AI hỗ trợ đọc gói V2, giữ danh sách sở hữu và mẫu 40; tạo local/day28-v2/van/triage_final.json gồm 16 kết luận có số đo, giả thuyết đối lập và giới hạn. Đối chiếu labels/predictions v1/v2, support và ego gap ở frame lân cận, giải mã điểm BEV XY để đếm trong hộp; lưu phương pháp và kết quả trong check_evidence.py, frame_checks.json. AI đã xem BEV tĩnh dựng trực tiếp từ các tệp điểm/hộp cho đủ16 episode và các frame lân cận; xem KIEM_BEV.md. Không mở được trang HTML do giới hạn trình duyệt. Chưa nhận draft Minh hoặc thống nhất review. PHAN_BIEN.md mới là kiểm độc lập 5 mục đúng phân công. fixes_proposed.csv đề xuất1 thao tác xóa nhãn trùng tại một frame, chưa áp dụng; Vũ rà hộp3D và hợp nhất cuối. NHAN_DINH.md có 3 phát hiện tổng hợp. Hồ sơ chi tiết chỉ bàn giao nội bộ.
+Hồ sơ nội bộ gồm 16 kết luận trong triage_final.json, số đo cho 5 episode phản biện trong PHAN_BIEN.md, 3 nhận định tổng hợp và một đề xuất xóa nhãn trùng tại một frame. Nhóm đã đưa đề xuất này vào [bảng sửa nhãn](../../ket-qua/fixes.csv).
+
+Các phép kiểm đối chiếu nhãn với dự đoán v1 và v2, số điểm LiDAR và khoảng đứt dữ liệu ở các frame lân cận. Phương pháp và kết quả được lưu trong check_evidence.py, frame_checks.json và KIEM_BEV.md của gói nội bộ.
 
 ## Kiểm chứng và điều cần rút ra
 
-Từ bảng nhóm, recall giảm 5683/6816→5438/6816, tức 3.59 điểm phần trăm theo số chưa làm tròn; IDSW tăng 49→94. Class 5 giảm ròng 210/245 TP toàn bộ, nhưng đây là phân rã số học, chưa xác định nguyên nhân. Các lát thời gian/gap chồng lấn và có thành phần khác nhau, không tự chứng minh quan hệ nhân quả. Phép đếm BEV XY dùng dữ liệu hiển thị rút gọn, không thay thế số support đầy đủ.
+Recall giảm từ 5683/6816 xuống 5438/6816, tương ứng 3,59 điểm phần trăm. IDSW tăng từ 49 lên 94. Class 5 chiếm 210/245 lượt khớp bị mất. Tỉ lệ này chưa xác định nguyên nhân. Các lát theo thời gian và khoảng đứt dữ liệu có thể chồng lấn. Phép đếm điểm trên BEV rút gọn cũng không thay thế số điểm LiDAR đầy đủ.
 
-Đây là bản do AI hỗ trợ soạn từ phép kiểm thực tế của AI. Văn cần tự đọc, kiểm các điểm còn mở và bổ sung điều bản thân đã học; không tự nhận các quan sát BEV do AI thực hiện là mình đã kiểm; phần review Minh và exit ticket cá nhân vẫn chờ.
+## Kiểm tra độ nhạy của IoU
 
-## Hoàn thiện phần kiểm chứng
+Phép kiểm bổ sung đối chiếu hộp và thời điểm ghi nhận. Trong 132 cặp hộp class 3 có cùng tâm, hướng, chiều rộng và chiều cao ở 5 sequence, chiều dài v2 xấp xỉ 62% v1. Ở trường hợp kiểm sâu, chỉ thay chiều dài bằng giá trị v1 đã làm IoU với cùng nhãn tăng từ 0,495526 lên 0,706989. Kết quả củng cố giả thuyết lỗi hình học ở v2. Chưa có nhãn chuẩn để xác định chiều dài thật nên không đề xuất sửa kích thước nhãn.
 
-AI đã kiểm sâu episode còn ít bằng chứng bằng đối chiếu hộp, timestamp và phép thử độ nhạy IoU. Trên132 cặp hộp class3 ở5 sequence có cùng tâm/hướng/rộng/cao, chiều dài v2 xấp xỉ62% v1. Tại trường hợp kiểm sâu, đưa riêng chiều dài về giá trị v1 làm IoU tăng0.495526→0.706989 với cùng nhãn. Kết luận MDL cho sai khác hình học v2 có căn cứ mạnh hơn; chưa có nhãn chuẩn để khẳng định chiều dài thật. Không thêm thao tác sửa nhãn từ kết quả này.
-
-Phần sở hữu16 episode, nhận định,1 đề xuất sửa nhãn và hồ sơ kiểm chứng đã hoàn thiện để nhóm rà. Phản biện5 episode vẫn chờ draft Minh theo yêu cầu. Exit ticket có bản trả lời AI hỗ trợ, Văn tự xác nhận nội dung trước khi dùng; chưa ghi nhận việc người học đã kiểm bằng mắt hoặc nộp LMS.
+[Khai báo sử dụng AI](../../AI_DISCLOSURE.md)
