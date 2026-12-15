@@ -1,20 +1,11 @@
-# Thành viên và phân công · Day 28
+# HUANHOAHONG — Phân công chính thức V2
+Nhóm trưởng đã xác nhận mã HUANHOAHONG, repo nộp hiện tại, coach cho phép AI hỗ trợ toàn bộ và hạn cuối tối 15/12/2026 (GMT+7), chưa có giờ cụ thể. Phân công V2 thay bản 14/13/13 trước đây.
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
-
-| Họ và tên | MSSV | Vai trò | Phần việc |
+| Thành viên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Tạ Xuân Anh Vũ | 2A202603173 | Nhóm trưởng, tự động hóa, tích hợp | 8 episode; đo/chạy script; báo cáo, quyết định, PDF, hợp nhất triage/fixes, nộp |
+| Trần Anh Văn | 2A202603058 | Kiểm chứng và phân loại | 16 episode; phản biện 5; đề xuất sửa nhãn; đọc kết quả cắt lát và viết phát hiện |
+| Đinh Hữu Minh | 2A202603129 | Kiểm chứng và phân loại | 16 episode; phản biện 5; đề xuất sửa nhãn; rà tính hợp lệ/thứ tự thao tác sửa cùng Vũ |
 
-| Mã | Vai trò | Dẫn chặng | Việc chính |
-| --- | --- | --- | --- |
-| P1 | Trưởng đánh giá | T2–T3 (10–45′) | Chạy `evalkit`, giữ `metrics_repro.md` và `slices.md`; mọi số đều có tử số và mẫu số |
-| P2 | Trưởng phân loại | T4 (45–90′) | Giữ `triage.json`; mỗi nguyên nhân gốc có bằng chứng bằng số |
-| P3 | Trưởng sửa nhãn | T5 (90–110′) | Giữ `fixes.csv`; mỗi thao tác sửa có bằng chứng LiDAR ghi kèm |
-| P4 | Trưởng báo cáo | T6 (110–135′) | Giữ `report/team/group_report.md`, `decision.md`, `present.pdf` |
-| P5 | Điều phối | cả buổi | Giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật dữ liệu |
-
-Trưởng đánh giá dẫn cả T2 và T3. Nhóm 5 người có Điều phối riêng. Nhóm 4 người giao Trưởng sửa nhãn kiêm Điều phối. Ở T4, chia 40 episode cho cả nhóm và phản biện chéo ít nhất 5 episode của người khác mỗi người.
-
-Điền tệp này trước phút 10. Dùng mã nhóm 2–24 ký tự gồm chữ in hoa không dấu, số, dấu - hoặc _. Giữ nguyên mã đến lúc nộp. Từng thành viên ghi phần đóng góp và điều đã học vào [mẫu báo cáo cá nhân](templates/individual_report.md).
+Danh sách ID chính thức ở local/day28-v2/assignment.json. Không dùng chia khoảng số của V1. Chia chu kỳ Vũ/Văn/Minh/Văn/Minh trên mảng sample cố định: 8/16/16. Không thay sample40 hoặc lấy mẫu bằng mã cá nhân.
+Mỗi người review 5 episode khác phần mình theo assignment.json, viết báo cáo cá nhân và tự làm exit ticket.

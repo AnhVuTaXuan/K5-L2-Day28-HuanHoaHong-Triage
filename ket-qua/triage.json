@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "05-size-L1110-0",
+    "root_cause": "MDL",
+    "evidence": "Frame 0: nhãn dài 6.967 m, v1 7.138 m (IoU 0.808), v2 4.426 m (IoU 0.547); v2 chỉ bằng 0.620 chiều dài v1 trong khi tâm/chiều rộng gần như giữ nguyên. Support có 44 điểm, khoảng cách 47.39 m, không gần gap. Nghiêng MDL vì thay đổi riêng v2, nhất quán kiểu co chiều dài class 3 ở các episode size khác (Minh đối chiếu 125/125 cặp class 3); mã tạm do track chỉ có 1 frame và BEV hiển thị thưa. Chưa loại trừ nhãn dài quá mức; không dùng v1 làm nhãn chuẩn."
+  },
+  {
+    "ep": "02-id-L1139-6",
+    "root_cause": "MDL",
+    "evidence": "sequence_02 f6–6, 1 frame lỗi; support trung vị 44 điểm, khoảng cách đại diện 35.37 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f4–8: hộp nhãn L1139 và v1 giữ cùng vật/cụm điểm; v2 đổi 20042→20021 ở f6, đồng thời hộp pred gần L1120 nhận ID còn lại. v1 giữ 20042 suốt cửa sổ, không có gap tại đây. Chốt lỗi association v2; điểm thưa và yaw nhãn 25.1 độ có thể ảnh hưởng, chưa định lượng riêng đóng góp che khuất."
+  },
+  {
+    "ep": "01-yaw-L1416-50",
+    "root_cause": "MDL",
+    "evidence": "Ở 4 frame 50–53, v2 lệch 178–180° trong khi v1 lệch tối đa 2°. Nhãn chỉ đổi tối đa 6,9° giữa hai frame lân cận, IoU trung bình 0,67. Khả năng cao v2 đảo đầu dù vẫn định vị đúng. Trên BEV, P20291 vẫn phủ nhãn ở 50–53 và tiếp tục ở 54. Điểm thưa nên không tự xác định được đầu vật từ hình chiếu."
+  },
+  {
+    "ep": "03-id-L1307-37",
+    "root_cause": "MDL",
+    "evidence": "sequence_03 f37–37, 1 frame lỗi; support trung vị 218 điểm, khoảng cách đại diện 16.06 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f35–39: nhãn L1307 bám cụm điểm nhỏ tách khỏi vật lớn bên cạnh; hộp v1 20199 có mặt f35–36, v2 vắng rồi xuất hiện 20219 f37–39 cùng cụm điểm. f37 IoU=0.934, support=218. Chốt v2 mất/tái sinh track; không thấy nhãn trùng hoặc mất toàn vùng ở cửa sổ này."
+  },
+  {
+    "ep": "01-id-L1379-50",
+    "root_cause": "SNS",
+    "evidence": "Tạm nghi thưa điểm. Cả hai bản mất khớp 46–49 (5–7 điểm), đổi ID khi khớp lại ở 50 với 6 điểm và IoU v2 0,899. Nhãn chỉ dịch 0,06 m sau bù ego ở 49→50. Đối chứng bằng tỉ lệ nối lại ID của track nhiều điểm sau 4 frame mất khớp để kiểm tra MDL. BEV cho thấy hộp cam chỉ xuất hiện ở 50 giữa hai frame 49 và 51 chỉ có nhãn xanh tại vị trí này."
+  },
+  {
+    "ep": "05-size-L1366-26",
+    "root_cause": "MDL",
+    "evidence": "Frames 26–28: support 345/635/392 điểm; v1 IoU 0.918/0.869/0.866, v2 0.573/0.549/0.544. Chiều dài v2 5.827/5.091/3.415 m bằng khoảng 0.62 v1; tâm và rộng gần như giữ nguyên. BEV frame 26 có 36/43 điểm chiếu nằm ngoài hộp v2 (1 ngoài v1) và frame 27 có điểm kéo dài ngoài hộp v2 (trục dài -4.41 đến 3.82 m). Dù kẹp giữa gap 26 và 29, v1 khớp tốt trên cùng frame và lỗi co dài tồn tại cả 3 frame, nên MDL mạnh hơn PRC. Nhãn cũng đổi kích thước, không kết luận nhãn hoàn toàn sạch."
+  },
+  {
+    "ep": "05-id-P20309-33",
+    "root_cause": "LBL",
+    "evidence": "sequence_05 f33–33, 1 frame lỗi; support trung vị 12 điểm, khoảng cách đại diện 52.66 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f31–35: hai nhánh vật/hộp dự đoán vẫn tách biệt, v1/v2 đều giữ ID trên từng nhánh; hai ID nhãn 1423/1427 hoán đổi ở f33. Nhánh trái: pred20309 x=-8.43→-8.36, nhưng L1423 x=-8.303→-4.502 và L1427 x=-4.373→-8.458. Chốt hoán đổi ID nhãn, không merge hai vật. Điểm xa thưa nên không khẳng định danh tính vật từ hình dáng; kết luận dựa hai quỹ đạo và hai bản pred, còn cần review nhóm."
+  },
+  {
+    "ep": "02-id-L1313-46",
+    "root_cause": "MDL",
+    "evidence": "V2 mất khớp 43–45 dù có 162, 61 và 28 điểm rồi đổi 20201→20220 ở 46. V1 giữ 20209 qua 45–47. Nghi mất liên kết sau bỏ sót class 5, kiểm thêm tỉ lệ đổi ID khi giữ nguyên đầu vào detector. Trên BEV, L1313 và L1319 áp sát ở 44 nhưng đã tách ở 45. P20220 xuất hiện tại L1313 ở 46 và còn ở 47."
+  },
+  {
+    "ep": "04-id-L1187-20",
+    "root_cause": "SNS",
+    "evidence": "sequence_04 f20–20, 1 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 64.65 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f18–22: hình toàn cảnh có vùng phía y dương trống trên nhiều hộp, trong khi phần y âm vẫn còn điểm; hộp L1187 và hộp lân cận đều không có cụm điểm. Support=0 cả f18–22, v1/v2 cùng miss rồi tái khớp f20–21; không có ego gap tại đây. Chốt thiếu tín hiệu theo vùng dẫn đến gián đoạn ID; chưa xác định mất thu nhận hay che khuất. Hộp xa >50 m có giới hạn hiển thị, vì vậy dùng cả vùng gần và support, không dựa riêng crop hộp xa."
+  },
+  {
+    "ep": "05-id-L1186-16",
+    "root_cause": "MDL",
+    "evidence": "Tại 15→16, v2 đổi 20081→20038, v1 giữ 20081. Có 101→100 điểm. Sai phân bậc hai tâm nhãn trong mặt phẳng chỉ 0,30 m quanh 15 so với 4,70 m của P20081. Nghi tracker v2 hoán đổi đối tượng với track bên cạnh. BEV cho thấy hai hộp vẫn tách biệt ở 15–17, nhưng P20081 và P20038 đổi bên ở 16 và giữ vị trí tương đối mới ở 17."
+  },
+  {
+    "ep": "05-size-L1325-22",
+    "root_cause": "MDL",
+    "evidence": "Frames 22–25: support trung vị 181, nhỏ nhất 95 điểm. Tại frame 22, nhãn dài 9.839 m, v1 10.184 m (IoU 0.923), v2 6.314 m (IoU 0.617); frame 25 tương ứng 10.000/10.345/6.414 m và IoU 0.915/0.619. v2 co còn khoảng 0.62 v1, trong khi vị trí/rộng gần như giữ nguyên. BEV frame 25 có cụm điểm ở đầu vật nằm ngoài phần chiều dài v2. Nghiêng MDL; cờ gần gap không đủ gán PRC khi v1 vẫn khớp tốt. Nhãn có biến thiên kích thước; đã rà cùng Minh và giữ MDL."
+  },
+  {
+    "ep": "03-id-P20032-7",
+    "root_cause": "LBL",
+    "evidence": "sequence_03 f7–8, 2 frame lỗi; support trung vị 1162 điểm, khoảng cách đại diện 12.29 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f5–10: một cụm điểm/hộp vật ở x≈2.9 được L1112 và pred20032 bám liên tục; tại f7 xuất hiện thêm L1144 gần trùng hoàn toàn, biến mất f8. Hai tâm cách 0.034 m; greedy chọn L1144 f7 rồi về L1112 f8, dù pred liên tục. Chốt nhãn trùng; đề xuất xóa riêng nhãn1144 f7, không gộp/xóa track1112."
+  },
+  {
+    "ep": "05-id-P20300-33",
+    "root_cause": "LBL",
+    "evidence": "Tạm nghi L1427 và L1423 đổi nhãn cho nhau ở 33. Cả hai bản cùng chuyển L1427→L1423. Ngoại suy tâm từ 31–32 sang 33 cho sai số 4,16 và 4,13 m nếu giữ ID, giảm còn 0,26 và 0,66 m khi đổi. Cần kiểm cụm điểm sau bù ego để loại trừ hai xe giao nhau và lỗi tracker chung. Khi ẩn v2, nhãn bên trái đổi 1427→1423 và bên phải đổi 1423→1427 từ 32 sang 33. P20300 vẫn ở bên trái qua 34. BEV quá thưa để chốt sửa ID."
+  },
+  {
+    "ep": "05-id-P20038-16",
+    "root_cause": "MDL",
+    "evidence": "sequence_05 f16–16, 1 frame lỗi; support trung vị 51 điểm, khoảng cách đại diện 34.26 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f14–18: hai hộp nhãn 1142 và1186 bám hai vật riêng; v1 giữ hai ID trên hai nhánh, v2 hoán đổi 20038/20081 ở f16. Pred20038 x=-4.42→-1.40, còn L1186 x=-1.05→-1.54 liên tục. Chốt lỗi association v2; đồng sự kiện với episode phía label của Minh, không tính hai lần như bằng chứng độc lập."
+  },
+  {
+    "ep": "01-id-L1378-50",
+    "root_cause": "SNS",
+    "evidence": "Tạm nghi mất tín hiệu. Cả hai bản bỏ 46–49 khi hộp có 0 điểm, rồi cùng đổi ID tại 50 khi có 1172 điểm. V2 khớp liên tục 50–59. Kiểm tra mật độ điểm ngoài hộp và vùng che khuất để phân biệt với lệch nhãn hoặc tracker hết thời gian giữ ID. BEV ở 49 có dải điểm bên trái nhưng hộp xanh trống. Cụm điểm cùng hộp cam xuất hiện trong vùng nhãn ở 50 và còn ở 51."
+  },
+  {
+    "ep": "01-id-P20271-54",
+    "root_cause": "LBL",
+    "evidence": "P20271 khớp nhãn 1404→1385→1404→1385 ở frame 53→54→55→56. v1 P20262 cũng có đúng chuỗi này và hộp dự đoán trùng hình học v2 ở các frame đã kiểm. Hai nhãn 1385/1404 chồng IoU 0.923–0.960 ở frames 48–55, tâm cách 0.041–0.070 m; BEV cho thấy hộp gần như trùng nhau. Nghiêng LBL do nhãn trùng/sai quỹ đạo làm khớp đổi ID, không phải bằng chứng riêng của tracker v2. Frame 56 hai nhãn tách 3.289 m nên chưa xác định track nào cần sửa; không merge hai track có chung frame."
+  },
+  {
+    "ep": "03-size-L1297-31",
+    "root_cause": "MDL",
+    "evidence": "sequence_03 f31–34, 4 frame lỗi; support trung vị 386 điểm, khoảng cách đại diện 43.05 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f29–36: sau đoạn lệch vị trí nhãn f29–30, tại f31–33 nhãn và v1 bao cụm điểm dài, v2 thu ngắn và bỏ các điểm ở đầu/cuối hộp. f31 chiều dài nhãn/v1/v2=12.427/12.129/7.520 m; 84/118 điểm XY trong nhãn nằm ngoài hộp v2, f32 là24/30, f33 là16/18. Chốt mô hình hụt chiều dài, sửa mã LBL ban đầu. Không sửa nhãn theo v2; độ trôi nhãn 10.1 m² không đủ chứng minh nhãn sai. Điểm XY có nền/lượng tử hóa, nhưng hình biên và lặp qua frame củng cố kết luận."
+  },
+  {
+    "ep": "03-id-L1127-18",
+    "root_cause": "MDL",
+    "evidence": "Ở 17→18 có 102→590 điểm, v1 giữ 20038 nhưng v2 chuyển 20038→20066 với IoU 0,863. Cùng frame có đổi ID phía L1127, L1170 và cả hai P. Nghi v2 tráo cặp liên kết, kiểm quỹ đạo hai vật trước và sau 18. Trên BEV, hai hộp tiến sát ở 18. P20066 tiếp nối hộp nghiêng của P20038 ở 17, còn P20038 tách ra ở 19."
+  },
+  {
+    "ep": "03-size-L1370-49",
+    "root_cause": "MDL",
+    "evidence": "sequence_03 f49–59, 10 frame lỗi; support trung vị 385 điểm, khoảng cách đại diện 37.00 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f47–59: khi vật tiến gần, điểm xuất hiện rõ ở đầu/cuối hộp nhãn và v1; v2 bị thu ngắn liên tục. f56 nhãn/v1/v2 dài12.350/12.532/7.770 m, 47/55 điểm XY trong nhãn nằm ngoài v2; f59 là90/128. Chốt mô hình hụt chiều dài, sửa mã LBL ban đầu. Frame53 mất khớp không đưa thêm thành frame size. Không suy chiều dài chuẩn tuyệt đối từ điểm hiển thị."
+  },
+  {
+    "ep": "01-yaw-L1401-55",
+    "root_cause": "MDL",
+    "evidence": "Chỉ tính 55, 56 và 58. Sai lệch v2 là 176–177°, v1 tối đa 4° trên cùng 3 cặp. Nhãn đổi tối đa 31,6° trong cửa sổ, nhỏ hơn nhiều so với sai lệch v2. Nghi đảo hướng ở v2. Trên BEV, P20280 hiện ở 54–56, vắng ở 57 khi chỉ còn hộp nhãn tại mục tiêu, rồi trở lại ở 58–59. Frame 57 không có cặp để đo yaw."
+  },
+  {
+    "ep": "05-size-L1187-7",
+    "root_cause": "MDL",
+    "evidence": "Frame 7: nhãn dài 7.000 m (class 3), v1 7.236 m (IoU 0.911), v2 4.487 m (IoU 0.627), tỷ lệ dài v2/v1=0.620; tâm/rộng gần như giữ nguyên. Có 26 điểm theo support ở 68.27 m, không gần gap. Nghiêng MDL vì co dài riêng v2 cùng kiểu class 3. Mã tạm: BEV hiển thị không có điểm trong hộp ở frame 7, và sang frame 8 nhãn chuyển class 3→1, dài 4.521 m; cần kiểm LiDAR đầy đủ/tính liên tục 7–9 để loại trừ LBL hoặc ảnh hưởng xa. Không sửa kích thước nhãn theo v2."
+  },
+  {
+    "ep": "05-size-L1145-3",
+    "root_cause": "MDL",
+    "evidence": "sequence_05 f3, 1 frame lỗi; support nhãn32 điểm, khoảng cách58.15m. Chốt MDL, độ tin cậy khá cao cho nguyên nhân suy giảm hình học v2 so v1 trên nhãn hiện có. Đã xem BEV tĩnh f1–5 nhưng vật nằm ngoài miền điểm hiển thị f3 (y thấp nhất=-39.2m, tâm nhãn y=-58.145m), nên không dùng 0 điểm XY để suy mất cảm biến/nhãn sai. Đối chiếu CSV: cùng pred20046, timestamp1616451345299ms, score0.635, x/y/z/w/h/yaw giống hệt; chỉ l giảm10.105→6.265m (-3.840m, còn62.00%). 132 cặp class3 cùng frame và cùng6 thành phần hộp còn lại trên5 sequence đều có tỷ lệ l_v2/l_v1=0.619930–0.620120. Với cùng nhãn, IoU v1=0.706989, v2=0.495526; thử thay duy nhất chiều dài v2 về10.105m khôi phục đúng IoU0.706989. Đây là kiểm độ nhạy hình học trên nhãn hiện có, không sửa nhãn hoặc chứng minh kích thước chuẩn tuyệt đối. Gap f3 có Δt=2999ms/T=null nhưng cùng tác động hai bản, không giải thích việc chỉ chiều dài thay đổi; không đủ căn cứ ưu tiên PRC. Giới hạn: thiếu điểm đầy đủ ngoài vùng hiển thị và track nhãn chỉ1 frame, chưa xác định lỗi ở mô hình hay bước xử lý đầu ra của mô hình."
+  },
+  {
+    "ep": "05-cls-L1459-33",
+    "root_cause": "LBL",
+    "evidence": "L1459 chỉ có frame 33, trùng L1447 với IoU BEV 0,995, hai tâm cách 0,005 m theo xy và 0,03 m theo z. Cả hai có 62 điểm. L1447 tồn tại 31–35. Nghi nhãn trùng gây ghép nhầm class, ưu tiên kiểm bản trùng trước khi đổi class. BEV 32–34 cho thấy ở 33 hai viền nhãn gần như chồng khít khi tắt v2. Cả khung 15 m chỉ hiện 4 điểm nên chưa thể xác nhận số vật thật để quyết định xóa."
+  },
+  {
+    "ep": "01-id-L1324-38",
+    "root_cause": "LBL",
+    "evidence": "sequence_01 f38–38, 1 frame lỗi; support trung vị 21 điểm, khoảng cách đại diện 33.21 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy vừa. f36–40: hai nhánh pred v1/v2 cùng đổi ID nhãn khớp ở f38; L1324/L1329 đảo thứ tự dọc. f37→38: L1324 y=-33.323→-31.566, L1329 y=-37.916→-27.768; pred20210 từ vật phía trước chuyển khớp L1329 và20221 chuyển khớp L1324. Hình cho thấy hai nhãn đổi quỹ đạo trong khi hai bản pred giữ nhánh. Chốt ưu tiên LBL thay MDL; cụm điểm nhỏ/thưa, có frame39 miss nên chưa loại hoàn toàn hai bộ tracker cùng sai khi vật giao nhau. Chưa đề xuất thao tác ID vì cần review trước split/merge."
+  },
+  {
+    "ep": "04-miss-L1130-1",
+    "root_cause": "MDL",
+    "evidence": "V1 khớp 2/3, v2 khớp 0/3. Hai frame đầu có 136 và 83 điểm, trước gap tại 4. Nghi suy giảm class 5 ở v2. Riêng frame 3 chỉ còn 19 điểm, cần đối chứng class 5 ngoài vùng gap để tách PRC và SNS. Trên BEV 1–3, các hộp nhỏ lân cận L1132 và L1133 cũng thiếu hộp cam trong khi các hộp lớn xung quanh vẫn khớp."
+  },
+  {
+    "ep": "03-miss-L1183-17",
+    "root_cause": "MDL",
+    "evidence": "Frames 17–20 có 4 lần v1 khớp nhãn, v2 bỏ sót cả 4; nhãn class 5 giữ kích thước 0.8×0.8×1.7 m. Support trung vị 136.5 điểm, nhỏ nhất 50, khoảng cách trung vị 14.63 m. Frame 18 v1 IoU 0.595; frame 20 IoU 0.932; BEV cho thấy điểm trong nhãn. Gap tiếp theo là frame 21, trong khi lỗi bắt đầu từ 17, v1 vẫn khớp trên cùng dữ liệu; MDL mạnh hơn PRC/SNS. Hướng nhãn thay đổi nhưng BEV hộp vuông không đủ xác nhận đầu/đuôi vật."
+  },
+  {
+    "ep": "04-miss-L1233-15",
+    "root_cause": "SNS",
+    "evidence": "sequence_04 f15–22, 7 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 61.50 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f13–24: vùng y dương có nhiều hộp nhãn cùng không được điểm nâng đỡ, còn vùng phía sau vẫn có điểm; L1233 support=0 toàn f15–22 và cả v1/v2 miss7/8 frame (f20 khớp). Chốt thiếu tín hiệu vùng dẫn tới miss; không phải hồi quy riêng v2. Không có ego gap ở đoạn này. Chưa phân biệt cảm biến/che khuất, và không dùng riêng vùng xa ngoài tầm hiển thị để kết luận."
+  },
+  {
+    "ep": "04-miss-L1337-29",
+    "root_cause": "MDL",
+    "evidence": "V1 khớp 3/3, v2 mất cả 29–31 rồi khớp lại ở 32. Ba frame có 15, 14, 29 điểm. Nghi v2 kém ổn định khi tín hiệu thưa. So với các track cùng cự ly 43 m và mật độ tương tự để tách ảnh hưởng SNS. BEV cho thấy hộp cam trên L1337 ở 28 và 32. P20105 bên cạnh vẫn hiện suốt 29–31 nên không phải cả vùng cùng mất dự đoán."
+  },
+  {
+    "ep": "01-miss-L1326-41",
+    "root_cause": "SNS",
+    "evidence": "sequence_01 f41–45, 5 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 22.13 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f39–47: từ f40 xuất hiện vùng trống rộng phía y dương, cả L1326 và các nhãn gần đó cùng thiếu điểm, trong khi vùng y âm còn rõ. L1326 support46→0 và XY7→0 từ f39→40; cả v1/v2 miss f41–45. Chốt mất tín hiệu theo vùng; sequence không có ego gap. Số điểm vùng góc20–160 độ, bán kính5–75m giảm1004 f39→480 f41 (điểm hiển thị); chưa xác định nguyên nhân phần cứng/che khuất."
+  },
+  {
+    "ep": "03-miss-L1245-22",
+    "root_cause": "PRC",
+    "evidence": "Cả hai bản mất 3/3 ngay sau gap 21. Số điểm từ 726 về 0 dễ nhầm SNS, nhưng đối chiếu nhãn t với dự đoán v2 t+1 cho IoU tốt nhất 0,77–0,86 ở cả 3 frame. Toàn đoạn 22–30 tăng từ 9 lên 109/118 cặp khớp. Kiểm timestamp trước khi sửa nhãn. Trên BEV, các hộp còn chồng nhau ở 21. Sang 22–24, nhiều nhãn cùng lệch khỏi cụm dự đoán. L1245 kết thúc trước 25."
+  },
+  {
+    "ep": "04-fp-P20155-21",
+    "root_cause": "LBL",
+    "evidence": "Frames 21–25: v2 có track dự đoán nhưng không khớp nhãn; support trung vị 78, nhỏ nhất 14 điểm. Tại frames 21/23/25, dự đoán v1 P20165 trùng hình học với v2 P20155 (IoU 1.0); BEV frame 21 và 23 thấy cụm điểm nằm trong hộp dự đoán không có hộp nhãn tương ứng. Frame 26 track này khớp nhãn 1335 với IoU 0.724. Nghiêng LBL thiếu nhãn theo đoạn, hơn FP mô hình chung cả hai bản. Cần reviewer xác nhận vật liên tục; không thể thêm nhãn bằng 6 thao tác cho phép nên ghi khuyến nghị bổ sung nhãn, không xóa dự đoán."
+  },
+  {
+    "ep": "03-fp-P20187-25",
+    "root_cause": "PRC",
+    "evidence": "sequence_03 f25–30, 6 frame lỗi; support trung vị 147 điểm, khoảng cách đại diện 28.63 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f23–32: cụm điểm vật và cả v1/v2 nằm sau hộp nhãn theo tiến trình thời gian trong f25–30; tới f31 nhãn khớp lại. f29 L1297 tâm(-6.54,6.78) gần pred20187 f30(-6.60,6.90), cách0.134m; f30 nhãn(-6.80,20.75) gần pred f31(-6.83,20.87), cách0.124m. Hình toàn cảnh cũng có các hộp nhãn khác lệch cụm điểm trong đoạn này. Chốt ưu tiên lỗi đồng bộ/ghép frame, không FP vô vật: support pred f29/30=4763/2882. Chưa kiểm log đồng bộ nên PRC là suy luận từ dấu lệch một frame, vẫn có khả năng LBL đặt lệch theo đoạn."
+  },
+  {
+    "ep": "04-miss-L1370-42",
+    "root_cause": "SNS",
+    "evidence": "Tạm nghi tín hiệu yếu ở 68,41 m. Hai bản cùng trượt 42, 45, 47, 49 và cùng trúng 4 frame xen kẽ. Trung vị 21 điểm lúc trượt nhưng có cả lần trượt với 31 điểm. Kiểm độ phủ các mặt vật thể và IoU dưới ngưỡng để phân biệt với lỗi định vị chung. BEV phạm vi 15 m hiển thị 0 điểm ở cả 42 (trượt) và 43 (khớp), trong khi support là 17 và 28. Không thể dùng ảnh rút gọn để xác nhận mất tín hiệu."
+  },
+  {
+    "ep": "02-fp-P20261-1",
+    "root_cause": "MDL",
+    "evidence": "sequence_02 f1–3, 3 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 30.94 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f0–5: hộp v2 class5 chỉ xuất hiện f1–3 ở vùng không có cụm điểm vật tương ứng, trong khi các dải điểm xung quanh còn hiện; không có hộp v1/nhãn đồng vị trí. Support0, score0.428, track3 frame. Chốt FP riêng v2; vật rất nhỏ hoặc điểm hiển thị thưa vẫn là giới hạn, không quy SNS từ 0 điểm."
+  },
+  {
+    "ep": "01-miss-L1434-53",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản trượt 53–55 với đúng 7 điểm mỗi frame ở 37,5 m, sau đó cùng khớp 4/4 khi tín hiệu phục hồi (158 điểm ở 56). Nhãn gần như đứng yên. Kiểm vật chắn phía trước nếu cần tách che khuất khỏi suy giảm cảm biến. Trên BEV, L1434 chỉ có nhãn xanh ở 53–55, dù bên cạnh vẫn có dự đoán. Hộp cam phủ lại nhãn ở 56."
+  },
+  {
+    "ep": "04-miss-L1288-21",
+    "root_cause": "SNS",
+    "evidence": "Frames 21–23: support của nhãn 1288 bằng 0 cả 3 frame, v1/v2 đều bỏ sót; khoảng cách 30.80/52.26/75.57 m, không gần gap (gap 4 và 7). Frame 21 có thêm 3 nhãn trong bán kính 15 m đều 0 điểm; frame 22 có 2 và frame 23 có 1 nhãn lân cận cũng 0 điểm. BEV vùng này trống trên các frame đã kiểm, nghiêng SNS do mất điểm theo vùng thay vì một hộp nhãn ma riêng lẻ. Mã tạm: vẫn có thể là lỗi nhãn có hệ thống; cần kiểm vùng góc LiDAR/frame khác hoặc cảm biến độc lập trước khi xóa nhãn."
+  },
+  {
+    "ep": "01-miss-L1106-40",
+    "root_cause": "SNS",
+    "evidence": "sequence_01 f40–54, 15 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 6.95 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy cao. f38–56: từ f40–54 vùng phía y dương bị trống trên nhiều track, trong khi phía sau còn điểm; f55 điểm phía trước và trong L1106 phục hồi. Support L1106=74 f39→0 suốt15 frame→1448 f55; điểm XY trong hộp phục hồi104 f55. Vùng góc20–160 độ, bán kính5–75m có1004 điểm f39,345 f54,1114 f55; vùng đối diện vẫn952/1752/1020. Chốt mất tín hiệu theo vùng/thời gian; không thấy ego gap, chưa xác định nguyên nhân phần cứng hay che khuất."
+  },
+  {
+    "ep": "02-miss-L1319-39",
+    "root_cause": "MDL",
+    "evidence": "Class 5, v1 khớp 5/7 còn v2 chỉ 1/7 trong 39–45. Frame 40 khớp ở cả hai, không tính là miss. V2 trượt cả 41–42 với 52 và 164 điểm dù v1 khớp. Nghi hồi quy theo class, cần tách hai frame cả hai bản cùng bỏ. BEV cho thấy dự đoán ở 40, vắng ở 41–45 rồi trở lại ở 46. L1319 và L1313 ở sát nhau tại 44 nhưng L1319 đã trượt trước đó."
+  },
+  {
+    "ep": "04-fp-P20284-53",
+    "root_cause": "MDL",
+    "evidence": "sequence_04 f53–56, 4 frame lỗi; support trung vị 0 điểm, khoảng cách đại diện 25.95 m. Kiểm trực quan BEV tĩnh tại máy, độ tin cậy khá cao. f51–58: v2 xuất hiện hộp nhỏ P20284 giữa hai dải điểm nền, không có cụm vật/hộp nhãn/v1 tương ứng; tồn tại f53–56 rồi mất. Score0.430, support0 cả4 frame. Các dải điểm xung quanh vẫn hiện, không giống vùng mất tín hiệu diện rộng. Chốt FP riêng v2; điểm XY rút gọn không loại tuyệt đối vật cực thưa điểm."
+  },
+  {
+    "ep": "03-miss-L1261-23",
+    "root_cause": "PRC",
+    "evidence": "Cả hai bản mất 8/8 ở 23–30 dù trung vị 84,5 điểm. So nhãn t với v2 t+1 cho ứng viên IoU 0,80–0,97 ở 8/8. Trên đoạn 22–30, ghép với t−1, t, t+1, t+2 lần lượt đạt 0, 9, 109, 8 trên 118. Nghi lệch chỉ số frame, cần đối chiếu timestamp. Trên BEV, P20133 lệch dọc so với L1261 ở 23–30, tách rõ ở 26–28 rồi gần như trùng lại tại 31."
+  }
+]
