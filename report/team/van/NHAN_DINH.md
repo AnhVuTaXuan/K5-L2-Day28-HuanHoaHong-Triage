@@ -1,0 +1,11 @@
+# Nhận định — HUANHOAHONG
+
+Số từ metrics_repro.md, slices.md và summary.json; cùng nhãn, greedy BEV IoU≥0.3, không xét class. Chưa sửa nhãn. Kết quả tổng hợp được đối chiếu số học; không quy nguyên nhân bằng tỷ lệ mã của mẫu 40.
+
+1. **v2 giảm chất lượng phát hiện và liên kết.** TP giảm 5683→5438 trên 6816 GT: recall 83.38%→79.78% (−3.59 điểm phần trăm theo phân số chưa làm tròn), mất ròng 245 TP. Precision 96.83%→95.86%; IDSW 49→94 (+45), frag 207→225. Khi chỉ tính IDSW liền frame: 27→51, chiều xấu đi vẫn còn; độ lớn phụ thuộc giao thức. Khuyến nghị giữ v1 làm mốc, kiểm association và các lát bị giảm trước chọn v2. Chưa chứng minh 245 TP mất là do một nguyên nhân duy nhất. Trọng số class đều 1 chỉ là baseline trung lập.
+
+2. **Class 5 cần được ưu tiên kiểm.** Cùng 522 GT, TP 441→231, recall 84.48%→44.25% (−40.23 pp), giảm ròng 210 TP, bằng 85.71% của mức giảm ròng 245 TP toàn bộ theo phân rã class không chồng lấn. Đây là đóng góp số học theo class, không phải 85.71% do lỗi mô hình hay cảm biến. Lát khoảng cách 10–30 m cũng giảm 2121→1950/2441 (−7.01 pp); các lát khoảng cách và class chồng lấn nên không cộng. Khuyến nghị kiểm chéo class×khoảng cách, ngưỡng score và đối tượng còn điểm; matching hiện không xét class nên recall theo class nhãn không phải độ chính xác phân loại class.
+
+3. **Mức recall cuối sequence thấp hơn nhưng mức hồi quy v2 lớn nhất ở đầu.** Ba phần đầu/giữa/cuối v2 đạt 2310/2758=83.76%, 1722/2174=79.21%, 1406/1884=74.63%; giảm so v1 lần lượt 4.24/3.96/2.23 pp. Không kết luận v2 suy giảm tích lũy chỉ vì recall cuối thấp. Gần gap ±2 frame đạt 1080/1274=84.77%, ngoài gap 4358/5542=78.64%; giảm tương ứng 3.69/3.57 pp, chưa chỉ ra gap là nguyên nhân chính. Thành phần đối tượng khác nhau giữa các lát; cần so track/class/khoảng cách tương đương, đồng thời kiểm timestamp và mật độ điểm quanh từng sự kiện. Cờ gap của slices khác near_gap episode.
+
+Giới hạn: dữ liệu một gói thực hành; chưa có nhãn sạch, không có suy luận nhân quả hoặc khoảng tin cậy theo sequence. Mã nguyên nhân trong phần Văn là giả thuyết có bằng chứng và phép kiểm tiếp, đã được AI kiểm BEV tĩnh ở đủ16 episode; chưa có review chéo. Episode kích thước chỉ1 frame đã được kiểm sâu: đủ bằng chứng MDL cho suy giảm hình học v2, nhưng chưa có kích thước chuẩn độc lập; xem hồ sơ kiểm sâu bàn giao nội bộ.
